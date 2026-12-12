@@ -12,14 +12,14 @@
             box-sizing: border-box;
         }
 
-        /* شاشة البدء - الشعار فقط (بدون دخول) */
+        /* شاشة البدء - الشعار فقط */
         .welcome-screen {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(145deg, #050e1c 0%, #02060f 100%);
+            background: linear-gradient(145deg, #140d08 0%, #0a0603 100%);
             display: flex;
             justify-content: center;
             align-items: center;
@@ -60,24 +60,20 @@
         }
 
         @media (max-width: 768px) {
-            .welcome-logo {
-                width: 200px;
-            }
+            .welcome-logo { width: 200px; }
         }
 
         @media (min-width: 1200px) {
-            .welcome-logo {
-                width: 350px;
-            }
+            .welcome-logo { width: 350px; }
         }
 
-        /* التطبيق الرئيسي */
+        /* التطبيق الرئيسي - بني غامق جداً */
         body {
-            background: #06101F;
+            background: #1A120D;
             font-family: 'IBM Plex Sans Arabic', 'Segoe UI', 'Tahoma', sans-serif;
             font-weight: 500;
             padding: 1rem;
-            color: #EAF2FF;
+            color: #F5E8DA;
             font-variant-numeric: lining-nums;
             font-feature-settings: "ss02";
         }
@@ -96,52 +92,49 @@
             to { opacity: 1; }
         }
 
-        /* الهيدر مع توسيط */
+        /* الهيدر */
         .main-header {
             text-align: center;
             margin-bottom: 1.5rem;
-            border-bottom: 2px solid #17325C;
+            border-bottom: 2px solid #4A2E1C;
             padding-bottom: 0.8rem;
         }
         .main-header h1 {
             font-size: 1.8rem;
             font-weight: 700;
-            font-family: 'IBM Plex Sans Arabic', sans-serif;
-            background: linear-gradient(135deg, #FFD98A, #4A9EFF);
+            background: linear-gradient(135deg, #F5D9A0, #C9884A);
             background-clip: text;
             -webkit-background-clip: text;
             color: transparent;
             letter-spacing: -0.3px;
         }
         .main-header p {
-            color: #7FA6DB;
+            color: #C4A27E;
             font-size: 1rem;
             margin-top: 0.3rem;
             font-weight: 500;
-            font-family: 'IBM Plex Sans Arabic', sans-serif;
         }
 
-        /* كارت إحصائي موحد */
+        /* كارت إحصائي */
         .stats-single {
             margin-bottom: 1.8rem;
-            border-bottom: 2px solid #17325C;
+            border-bottom: 2px solid #4A2E1C;
             padding-bottom: 1.2rem;
         }
 
         .stat-card-single {
-            background: #0A1730;
+            background: #241811;
             border-radius: 10px;
             padding: 1.2rem 0.8rem;
             text-align: center;
-            border: 1px solid #234377;
+            border: 1px solid #4A2E1C;
             transition: 0.2s ease;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
-            font-family: 'IBM Plex Sans Arabic', sans-serif;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
         }
 
         .stat-card-single:hover {
-            border-color: #4A9EFF;
-            background: #0E2145;
+            border-color: #C9884A;
+            background: #2E1F15;
             transform: translateY(-2px);
         }
 
@@ -150,32 +143,29 @@
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            color: #9DBBE6;
+            color: #D4B896;
             margin-bottom: 0.5rem;
             display: block;
-            font-family: 'IBM Plex Sans Arabic', sans-serif;
         }
 
         .stat-number-single {
             font-size: 2.2rem;
             font-weight: 800;
-            color: #4A9EFF;
+            color: #E0A85C;
             line-height: 1.2;
             direction: ltr;
             display: block;
-            font-family: 'IBM Plex Sans Arabic', sans-serif;
         }
 
         .stat-sub {
             font-size: 0.85rem;
             font-weight: 500;
-            color: #5E93D6;
+            color: #B89068;
             display: block;
             margin-top: 0.35rem;
-            font-family: 'IBM Plex Sans Arabic', sans-serif;
         }
 
-        /* شبكة الكروت الرئيسية */
+        /* شبكة الكروت */
         .cards-grid {
             display: grid;
             grid-template-columns: 1fr;
@@ -184,42 +174,34 @@
 
         @media (min-width: 640px) {
             .cards-grid {
-                grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+                grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
             }
-            body {
-                padding: 1.5rem;
-            }
-            .stat-number-single {
-                font-size: 2.5rem;
-            }
-            .main-header h1 {
-                font-size: 2rem;
-            }
+            body { padding: 1.5rem; }
+            .stat-number-single { font-size: 2.5rem; }
+            .main-header h1 { font-size: 2rem; }
         }
 
         @media (min-width: 1024px) {
-            .cards-grid {
-                gap: 1rem;
-            }
+            .cards-grid { gap: 1rem; }
         }
 
         /* كارت المستأجر */
         .tenant-card {
-            background: #0A1730;
+            background: #241811;
             border-radius: 8px;
-            padding: 0.9rem;
+            padding: 1rem;
             transition: all 0.2s ease;
-            border: 1px solid #234377;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            border: 1px solid #4A2E1C;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
             display: flex;
             flex-direction: column;
-            gap: 0.6rem;
+            gap: 0.65rem;
             font-family: 'IBM Plex Sans Arabic', sans-serif;
         }
 
         .tenant-card:hover {
-            border-color: #4A9EFF;
-            background: #0E2145;
+            border-color: #C9884A;
+            background: #2E1F15;
             transform: translateY(-2px);
         }
 
@@ -233,42 +215,41 @@
 
         /* شارة نظام السداد */
         .payment-system-badge {
-            font-size: 0.8rem;
+            font-size: 0.85rem;
             font-weight: 700;
-            background: #17325C;
-            padding: 0.25rem 0.7rem;
+            background: #3D2618;
+            padding: 0.3rem 0.75rem;
             border-radius: 20px;
-            color: #FFD98A;
+            color: #F5D9A0;
             direction: rtl;
-            font-family: 'IBM Plex Sans Arabic', sans-serif;
-            border: 1px solid #2E5590;
+            border: 1px solid #6B4428;
             white-space: nowrap;
             display: inline-flex;
             align-items: center;
             gap: 4px;
         }
 
-        /* عنوان الوحدة (الشقة) - بنفس حجم اسم المستأجر */
+        /* عنوان الوحدة */
         .apartment-label {
             text-align: center;
             direction: rtl;
             flex: 1;
-            font-size: 1rem;
+            font-size: 1.1rem;
             font-weight: 700;
-            color: #FFD98A;
+            color: #F5D9A0;
             line-height: 1.35;
         }
 
-        /* اسم المستأجر - الحجم المرجعي الأساسي */
+        /* اسم المستأجر - الحجم المرجعي */
         .tenant-name {
-            font-size: 1rem;
+            font-size: 1.1rem;
             font-weight: 600;
-            color: #EAF2FF;
-            line-height: 1.35;
+            color: #F5E8DA;
+            line-height: 1.4;
             word-break: break-word;
-            padding: 0.3rem 0;
-            border-right: 2px solid #4A9EFF;
-            padding-right: 0.6rem;
+            padding: 0.35rem 0;
+            border-right: 2px solid #C9884A;
+            padding-right: 0.65rem;
             text-align: center;
         }
 
@@ -276,9 +257,9 @@
         .details-block {
             display: flex;
             flex-direction: column;
-            gap: 0.4rem;
-            background: #050D1C;
-            padding: 0.55rem;
+            gap: 0.45rem;
+            background: #1A100A;
+            padding: 0.6rem;
             border-radius: 8px;
             margin-top: 0.1rem;
         }
@@ -295,62 +276,51 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 0.15rem;
+            gap: 0.18rem;
             flex: 1;
             min-width: 0;
             padding: 0.2rem 0.1rem;
         }
 
         .detail-item + .detail-item {
-            border-right: 1px solid rgba(74, 158, 255, 0.15);
+            border-right: 1px solid rgba(201, 136, 74, 0.2);
             padding-right: 0.5rem;
         }
 
         /* العناوين الصغيرة - أصغر قليلاً */
         .detail-label {
-            font-size: 0.75rem;
-            color: #7FA6DB;
+            font-size: 0.82rem;
+            color: #C4A27E;
             font-weight: 500;
             white-space: nowrap;
         }
 
         /* جميع الأرقام - بنفس حجم اسم المستأجر */
         .detail-value {
-            font-size: 1rem;
+            font-size: 1.1rem;
             font-weight: 700;
-            color: #EAF2FF;
+            color: #F5E8DA;
             direction: ltr;
             white-space: nowrap;
-            line-height: 1.35;
+            line-height: 1.4;
         }
 
-        .detail-value.amount {
-            color: #FF9F6B;
-        }
+        .detail-value.amount { color: #FFAE6B; }
+        .detail-value.rent { color: #D9B382; }
+        .detail-value.date { color: #E0CBAF; }
+        .detail-value.months { color: #F5D9A0; }
 
-        .detail-value.rent {
-            color: #6FA8E8;
-        }
-
-        .detail-value.date {
-            color: #B8D4F0;
-        }
-
-        .detail-value.months {
-            color: #FFD98A;
-        }
-
-        /* زر عرض السدادات الأخيرة */
+        /* زر عرض السدادات الأخيرة - غير مضيء تلقائياً */
         .payments-button {
-            background: linear-gradient(135deg, #17325C, #234377);
-            border: 1px solid #4A9EFF;
-            color: #EAF2FF;
-            padding: 0.6rem 0.8rem;
+            background: #2A1B12;
+            border: 1px solid #5A3A22;
+            color: #D9B382;
+            padding: 0.7rem 0.8rem;
             border-radius: 30px;
-            font-size: 0.8rem;
+            font-size: 0.9rem;
             font-weight: 700;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 0.25s ease;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -358,64 +328,57 @@
             width: 100%;
             margin-top: 0.3rem;
             font-family: 'IBM Plex Sans Arabic', sans-serif;
-            text-decoration: none;
             letter-spacing: 0.2px;
         }
 
+        /* الإضاءة فقط عند المرور أو النقر */
         .payments-button:hover {
-            background: linear-gradient(135deg, #234377, #4A9EFF);
-            border-color: #7AB8FF;
+            background: #3D2618;
+            border-color: #C9884A;
+            color: #F5D9A0;
             transform: translateY(-1px);
-            box-shadow: 0 6px 18px rgba(74, 158, 255, 0.35);
+            box-shadow: 0 0 14px rgba(201, 136, 74, 0.45);
         }
 
         .payments-button:active {
             transform: translateY(0) scale(0.99);
+            box-shadow: 0 0 20px rgba(201, 136, 74, 0.6);
         }
 
         .footer-company {
             margin-top: 2rem;
             text-align: center;
             font-size: 0.85rem;
-            background: #081429;
+            background: #1F150F;
             padding: 0.8rem;
             border-radius: 10px;
-            color: #B8CFEC;
-            border-top: 1px solid #234377;
+            color: #D4B896;
+            border-top: 1px solid #4A2E1C;
             font-weight: 600;
-            font-family: 'IBM Plex Sans Arabic', sans-serif;
         }
 
-        /* تحسينات للجوال - تصغير متناسب للجميع */
+        /* تحسينات للجوال - تصغير متناسب */
         @media (max-width: 480px) {
-            body {
-                padding: 0.8rem;
-            }
-            .stat-number-single {
-                font-size: 1.8rem;
-            }
+            body { padding: 0.8rem; }
+            .stat-number-single { font-size: 1.8rem; }
             .tenant-name,
             .apartment-label,
             .detail-value {
-                font-size: 0.92rem;
+                font-size: 1rem;
             }
-            .detail-label {
-                font-size: 0.7rem;
-            }
+            .detail-label { font-size: 0.78rem; }
             .payment-system-badge {
-                font-size: 0.72rem;
-                padding: 0.2rem 0.55rem;
+                font-size: 0.78rem;
+                padding: 0.25rem 0.6rem;
             }
             .details-block {
-                padding: 0.45rem;
-                gap: 0.3rem;
+                padding: 0.5rem;
+                gap: 0.35rem;
             }
-            .details-row-2 {
-                gap: 0.3rem;
-            }
+            .details-row-2 { gap: 0.3rem; }
             .payments-button {
-                font-size: 0.75rem;
-                padding: 0.55rem 0.7rem;
+                font-size: 0.85rem;
+                padding: 0.6rem 0.75rem;
             }
         }
 
@@ -423,14 +386,12 @@
             .tenant-name,
             .apartment-label,
             .detail-value {
-                font-size: 0.85rem;
+                font-size: 0.92rem;
             }
-            .detail-label {
-                font-size: 0.65rem;
-            }
+            .detail-label { font-size: 0.72rem; }
             .payment-system-badge {
-                font-size: 0.68rem;
-                padding: 0.15rem 0.5rem;
+                font-size: 0.72rem;
+                padding: 0.2rem 0.55rem;
             }
         }
     </style>
@@ -441,10 +402,10 @@
     <div class="welcome-screen" id="welcomeScreen">
         <div class="logo-wrapper">
             <svg class="welcome-logo" viewBox="60 60 250 300" xmlns="http://www.w3.org/2000/svg">
-                <path d="M70 260 L118 230 L118 340 L70 340 Z" fill="#E8F2FF" />
-                <path d="M132 90 L170 66 L208 90 L208 130 L182 114 L182 340 L154 340 L154 204 L132 218 Z" fill="#E8F2FF" />
-                <path d="M214 160 L262 190 L262 246 L236 228 L236 340 L214 340 Z" fill="#E8F2FF" />
-                <path d="M274 248 L292 266 L292 340 L274 340 Z" fill="#E8F2FF" />
+                <path d="M70 260 L118 230 L118 340 L70 340 Z" fill="#F5E8DA" />
+                <path d="M132 90 L170 66 L208 90 L208 130 L182 114 L182 340 L154 340 L154 204 L132 218 Z" fill="#F5E8DA" />
+                <path d="M214 160 L262 190 L262 246 L236 228 L236 340 L214 340 Z" fill="#F5E8DA" />
+                <path d="M274 248 L292 266 L292 340 L274 340 Z" fill="#F5E8DA" />
             </svg>
         </div>
     </div>
@@ -457,13 +418,10 @@
                 <p>عرض المستأجرين الذين تراكمت عليهم الإيجارات</p>
             </div>
 
-            <!-- كارت إحصائي واحد -->
             <div class="stats-single" id="statsSingle"></div>
 
-            <!-- كروت المستأجرين -->
             <div class="cards-grid" id="tenantsGrid"></div>
             
-            <!-- تذييل -->
             <div class="footer-company">
                 شركة سكني للمقاولات العامة والعقارات
             </div>
@@ -471,7 +429,6 @@
     </div>
 
     <script>
-        // إزالة شاشة البدء بعد انتهاء الأنيميشن
         setTimeout(() => {
             const welcomeScreen = document.getElementById('welcomeScreen');
             if (welcomeScreen && welcomeScreen.parentNode) {
@@ -479,7 +436,6 @@
             }
         }, 2600);
 
-        // البيانات الكاملة للمستأجرين المتأخرين
         const tenantsData = [
             { id: 11, apartment: "ع35 / 10", tenantName: "فاطمه عبده محمد سيسي", paymentSystem: "شهري", overdueAmount: 1125, tillDate: "2027-01-01", monthlyRent: 2000 },
             { id: 12, apartment: "ع35 / 11", tenantName: "ماجد عيدروس سعيد عبدالكريم", paymentSystem: "نصف سنوي", overdueAmount: 9000, tillDate: "2027-06-06", monthlyRent: 1417 },
@@ -502,7 +458,6 @@
             return dateString;
         }
 
-        // حساب عدد الأشهر المتأخرة = المتأخرات ÷ الإيجار الشهري (فاصل عشري خانتان)
         function calculateOverdueMonths(overdueAmount, monthlyRent) {
             if (!monthlyRent || monthlyRent === 0) return "0.00";
             return (overdueAmount / monthlyRent).toFixed(2);
@@ -532,7 +487,6 @@
             `;
         }
 
-        // دالة عرض السدادات الأخيرة (سيتم برمجة عملها لاحقاً)
         function showRecentPayments(tenantId, tenantName) {
             alert(`سيتم عرض السدادات الأخيرة للمستأجر:\n${tenantName}\n(المعرف: ${tenantId})\n\nهذه الميزة قيد البرمجة.`);
         }
@@ -554,7 +508,6 @@
                 const formattedTillDate = formatDate(tillDate);
                 const overdueMonths = calculateOverdueMonths(overdueAmount, monthlyRent);
 
-                // رأس الكارت: الشقة + شارة نظام السداد
                 const cardHeader = document.createElement('div');
                 cardHeader.className = 'card-header';
 
@@ -569,16 +522,14 @@
                 cardHeader.appendChild(apartmentDiv);
                 cardHeader.appendChild(paymentBadge);
 
-                // اسم المستأجر
                 const nameDiv = document.createElement('div');
                 nameDiv.className = 'tenant-name';
                 nameDiv.textContent = tenantName;
 
-                // ===== الصفوف التفصيلية =====
                 const detailsBlock = document.createElement('div');
                 detailsBlock.className = 'details-block';
 
-                // ----- الصف الأول: المتأخرات + الإيجار الشهري -----
+                // الصف الأول
                 const row1 = document.createElement('div');
                 row1.className = 'details-row-2';
 
@@ -599,7 +550,7 @@
                 row1.appendChild(overdueItem);
                 row1.appendChild(rentItem);
 
-                // ----- الصف الثاني: حتى تاريخ + الأشهر المتأخرة -----
+                // الصف الثاني
                 const row2 = document.createElement('div');
                 row2.className = 'details-row-2';
 
@@ -623,7 +574,6 @@
                 detailsBlock.appendChild(row1);
                 detailsBlock.appendChild(row2);
 
-                // زر عرض السدادات الأخيرة
                 const paymentsBtn = document.createElement('button');
                 paymentsBtn.className = 'payments-button';
                 paymentsBtn.innerHTML = '📜 عرض السدادات الأخيرة';
@@ -632,7 +582,6 @@
                     showRecentPayments(id, tenantName);
                 });
 
-                // تجميع الكارت
                 card.appendChild(cardHeader);
                 card.appendChild(nameDiv);
                 card.appendChild(detailsBlock);
@@ -642,7 +591,7 @@
             });
 
             if (tenantsData.length === 0) {
-                gridContainer.innerHTML = '<div style="background:#0A1730; padding:1.5rem; border-radius:8px; text-align:center;">لا توجد بيانات مستأجرين حالياً</div>';
+                gridContainer.innerHTML = '<div style="background:#241811; padding:1.5rem; border-radius:8px; text-align:center;">لا توجد بيانات مستأجرين حالياً</div>';
             }
         }
 
@@ -654,7 +603,6 @@
         setTimeout(() => {
             init();
         }, 2600);
-
     </script>
 
 </body>
