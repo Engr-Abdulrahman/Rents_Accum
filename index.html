@@ -156,28 +156,36 @@
             border-radius: 6px;
         }
 
-        /* شبكة التفاصيل 2×2 */
+        /* ===== البلاطة الواحدة الكبيرة للتفاصيل ===== */
         .details-grid {
             grid-area: details;
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 0.55rem;
+            gap: 0;
             background: #030201;
-            padding: 0.7rem;
+            padding: 0.4rem 0.7rem;
             border-radius: 8px;
             border: 1px solid #24120A;
         }
+
+        /* الخلية: بدون خلفية ولا إطار ولا زوايا */
         .detail-item {
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 0.25rem;
-            padding: 0.45rem 0.3rem;
-            background: rgba(14, 7, 4, 0.6);
-            border-radius: 6px;
-            border: 1px solid rgba(74, 46, 28, 0.5);
+            gap: 0.3rem;
+            padding: 0.55rem 0.3rem;
         }
+
+        /* فواصل ناعمة بين الخلايا الأربع */
+        .detail-item:nth-child(odd) {
+            border-left: 1px solid rgba(232, 168, 92, 0.15);
+        }
+        .detail-item:nth-child(-n+2) {
+            border-bottom: 1px solid rgba(232, 168, 92, 0.15);
+        }
+
         .detail-label {
             font-size: 0.82rem;
             color: #E0C4A0;
@@ -294,7 +302,7 @@
                 0 0 0 1px rgba(232, 168, 92, 0.1),
                 0 0 40px rgba(232, 168, 92, 0.12);
             animation: modalSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-            overflow: hidden; /* مهم: قص المحتوى داخل modal-body */
+            overflow: hidden;
         }
         @keyframes modalSlideUp {
             from { transform: translateY(30px) scale(0.97); opacity: 0; }
@@ -310,7 +318,7 @@
             border-bottom: 1px solid #4A2E1C;
             gap: 0.75rem;
             position: relative;
-            flex-shrink: 0; /* لا يتقلص الهيدر */
+            flex-shrink: 0;
         }
         .modal-header::after {
             content: '';
@@ -359,14 +367,13 @@
             box-shadow: 0 0 16px rgba(232, 168, 92, 0.5);
         }
 
-        /* ====== جسم النافذة القابل للتمرير ====== */
         .modal-body {
             padding: 1.1rem 1.3rem;
             display: flex;
             flex-direction: column;
             gap: 0.75rem;
             overflow-y: auto;
-            min-height: 0; /* أساسي ليسمح بالتمرير داخل flex */
+            min-height: 0;
             flex: 1 1 auto;
             scrollbar-width: thin;
             scrollbar-color: #5A3820 #050201;
@@ -389,7 +396,7 @@
             box-shadow: inset 0 1px 0 rgba(232, 168, 92, 0.1);
             position: relative;
             overflow: hidden;
-            flex-shrink: 0; /* لا يتقلص الملخص */
+            flex-shrink: 0;
         }
         .modal-summary::before {
             content: '';
@@ -426,7 +433,7 @@
             transition: all 0.25s ease;
             position: relative;
             overflow: hidden;
-            flex-shrink: 0; /* لا تنكمش الكروت داخل السكرول */
+            flex-shrink: 0;
         }
         .payment-card::before {
             content: '';
@@ -511,8 +518,8 @@
             .detail-label { font-size: 0.76rem; }
             .payment-system-badge { font-size: 0.8rem; padding: 0.5rem 0.3rem; }
             .payments-button { font-size: 0.8rem; padding: 0.5rem 0.3rem; }
-            .details-grid { padding: 0.5rem; gap: 0.4rem; }
-            .detail-item { padding: 0.4rem 0.2rem; }
+            .details-grid { padding: 0.3rem 0.5rem; }
+            .detail-item { padding: 0.45rem 0.2rem; }
             .footer-company { font-size: 0.7rem; padding: 0.6rem; }
             .modal-header { padding: 0.9rem 1rem; }
             .modal-body { padding: 0.9rem 1rem; }
@@ -731,6 +738,7 @@
 { id: 8007, date: "2026-03-21", tenantName: "محمد محمود أحمد غازي", apartment: "ع.سلطانة / 202", amount: 1500, type: "منصة إيجار", description: "محمد محمود احمد غازي | 10126337349 | رقم الفاتورة: 2512031784536 | في: 2026-03-21 | مبلغ 1500 SAR" },
 { id: 1483, date: "2026-03-13", tenantName: "محمد عبدالسلام الديب", apartment: "ع.43 / 210", amount: 850, type: "تحويل بنكي", description: "حوالة داخلية واردة | بـSAR 850 | لـ1812 | من4447;مصطفى البادى | 26/3/12 16:27" },
 
+            
         ];
 
         function formatAmountInteger(amount) {
@@ -811,7 +819,6 @@
 
             modal.classList.add('active');
             document.body.style.overflow = 'hidden';
-            // تصفير السكرول لأعلى عند فتح النافذة
             modalBody.scrollTop = 0;
         }
 
