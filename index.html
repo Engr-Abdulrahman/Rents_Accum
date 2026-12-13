@@ -446,42 +446,329 @@
         }, 2600);
 
         const tenantsData = [
-{ id: 1, apartment: "ع.30 / 6", tenantName: "عابد مفرج جزاء العوفي", paymentSystem: "سنوي", overdueAmount: 22000, tillDate: "2027-12-05", monthlyRent: 1833 },
-{ id: 2, apartment: "ع.30 / 7", tenantName: " سعيد عمر هادي المنهالي", paymentSystem: "نصف سنوي", overdueAmount: 10560, tillDate: "2027-01-01", monthlyRent: 2000 },
-{ id: 3, apartment: "ع.30 / 12", tenantName: "ولاء محمد محمود عبدالعزيز ", paymentSystem: "شهري", overdueAmount: 5699, tillDate: "2027-01-01", monthlyRent: 1500 },
-{ id: 4, apartment: "ع.33 / 3", tenantName: "غانم إبراهيم يحيي الشهراني", paymentSystem: "شهري", overdueAmount: 5123, tillDate: "2027-01-01", monthlyRent: 1667 },
-{ id: 5, apartment: "ع.35 / 11", tenantName: "ماجد عيدروس سعيد عبدالكريم", paymentSystem: "نصف سنوي", overdueAmount: 9000, tillDate: "2027-06-06", monthlyRent: 1417 },
-{ id: 6, apartment: "ع.40 / 1", tenantName: "محمد الأمين عربي محمد", paymentSystem: "شهري", overdueAmount: 2167, tillDate: "2027-01-01", monthlyRent: 1083 },
-{ id: 7, apartment: "ع.40 / 10", tenantName: "امجد جمال علي", paymentSystem: "شهري", overdueAmount: 12160, tillDate: "2026-12-15", monthlyRent: 1667 },
-{ id: 8, apartment: "ع.43 / 106", tenantName: "حسن عبداللطيف الحرايري", paymentSystem: "شهري", overdueAmount: 1900, tillDate: "2027-01-01", monthlyRent: 750 },
-{ id: 9, apartment: "ع.43 / 111", tenantName: "أديب محمد إبراهيم برناوي", paymentSystem: "شهري", overdueAmount: 1810, tillDate: "2027-01-01", monthlyRent: 700 },
-{ id: 10, apartment: "ع.43 / 206", tenantName: "حمد محمد عساف العتيبي", paymentSystem: "شهري", overdueAmount: 1543, tillDate: "2027-01-01", monthlyRent: 750 },
-{ id: 11, apartment: "ع.43 / ع43 غ408 سابقا", tenantName: "احمد عبدالنبي محمد الخولي ", paymentSystem: "شهري", overdueAmount: 3560, tillDate: "2027-01-04", monthlyRent: 1200 },
-{ id: 12, apartment: "ع.43 / 210", tenantName: "محمد عبدالسلام الديب", paymentSystem: "شهري", overdueAmount: 2550, tillDate: "2027-01-01", monthlyRent: 850 },
-{ id: 13, apartment: "ع.43 / 304", tenantName: "عايض فارس بن عايض الرشيدي", paymentSystem: "شهري", overdueAmount: 2500, tillDate: "2027-01-01", monthlyRent: 1000 },
-{ id: 14, apartment: "ع.43 / 401", tenantName: "محمد مسعد محمد محمد", paymentSystem: "ربع سنوي", overdueAmount: 3400, tillDate: "2027-03-01", monthlyRent: 1200 },
-{ id: 15, apartment: "ع.51 / 1", tenantName: "وليد حسين الخليفه المحجوب", paymentSystem: "شهري", overdueAmount: 7492, tillDate: "2027-01-04", monthlyRent: 1167 },
-{ id: 16, apartment: "ع.51 / 10", tenantName: "سعاد حسن طيب عواجي", paymentSystem: "سنوي", overdueAmount: 22000, tillDate: "2027-10-20", monthlyRent: 1833 },
-{ id: 17, apartment: "ع.68 / 6", tenantName: "عبدالرؤوف رحيم بخش", paymentSystem: "شهري", overdueAmount: 9125, tillDate: "2027-01-01", monthlyRent: 1500 },
-{ id: 18, apartment: "ع.80 / 4", tenantName: "سلمان احسان رحمن", paymentSystem: "شهري", overdueAmount: 3347, tillDate: "2027-01-01", monthlyRent: 1667 },
-{ id: 19, apartment: "ع.80 / 5", tenantName: "سعود عبدالرحمن ماطر الحربي", paymentSystem: "شهري", overdueAmount: 10372, tillDate: "2027-01-08", monthlyRent: 2000 },
-{ id: 20, apartment: "ع.80 / 6", tenantName: "محمد حمد سعيد المنهالي", paymentSystem: "نصف سنوي", overdueAmount: 11500, tillDate: "2027-06-01", monthlyRent: 1917 },
-{ id: 21, apartment: "ع.80 / 7", tenantName: "نسرين عبدالرحمن سليمان الدويرعات", paymentSystem: "شهري", overdueAmount: 6000, tillDate: "2026-12-16", monthlyRent: 2000 },
-{ id: 22, apartment: "ع.82 / 10", tenantName: "محمد زكري راغب", paymentSystem: "ربع سنوي", overdueAmount: 6000, tillDate: "2027-02-01", monthlyRent: 2000 },
-{ id: 23, apartment: "ع.84 / 6", tenantName: "محمد صلاح البشير بادي", paymentSystem: "نصف سنوي", overdueAmount: 5000, tillDate: "2027-04-01", monthlyRent: 1833 },
-{ id: 24, apartment: "ع.86 / 3", tenantName: "عبدالعزيز جعفر حمد فضل", paymentSystem: "شهري", overdueAmount: 4005, tillDate: "2027-01-01", monthlyRent: 1333 },
-{ id: 25, apartment: "ع.86 / 6", tenantName: "عبدالرحمن الصبحي", paymentSystem: "ربع سنوي", overdueAmount: 12000, tillDate: "2027-02-15", monthlyRent: 2000 },
-{ id: 26, apartment: "ع.86 / 9", tenantName: "شاه الحميد بدر الدين", paymentSystem: "نصف سنوي", overdueAmount: 11000, tillDate: "2027-06-01", monthlyRent: 1833 },
-{ id: 27, apartment: "ع.86 / 11", tenantName: "انس عبدالمجيد حمراء", paymentSystem: "شهري", overdueAmount: 4004, tillDate: "2027-01-01", monthlyRent: 1333 },
-{ id: 28, apartment: "ع.88 / 3", tenantName: "محمد علي احمد شبانة", paymentSystem: "سنوي", overdueAmount: 6000, tillDate: "2027-08-01", monthlyRent: 1500 },
-{ id: 29, apartment: "ع.93 / 7", tenantName: "فتحي محمد فتحي جميل ", paymentSystem: "نصف سنوي", overdueAmount: 4600, tillDate: "2027-03-08", monthlyRent: 1167 },
-{ id: 30, apartment: "ع.93 / 13", tenantName: "ذوالكفل محمد صالح محمد", paymentSystem: "نصف سنوي", overdueAmount: 3500, tillDate: "2027-04-01", monthlyRent: 1417 },
-{ id: 31, apartment: "ع.93 / 14", tenantName: "محمد حمدو سلامة", paymentSystem: "نصف سنوي", overdueAmount: 6624, tillDate: "2027-06-01", monthlyRent: 1083 },
-{ id: 32, apartment: "ع.سلطانة / 101 سابقا", tenantName: "محمد إبراهيم عبدالصادق", paymentSystem: "شهري", overdueAmount: 2800, tillDate: "2027-01-01", monthlyRent: 700 },
-{ id: 33, apartment: "ع.سلطانة / 202", tenantName: "محمد محمود أحمد غازي", paymentSystem: "شهري", overdueAmount: 2250, tillDate: "2027-01-01", monthlyRent: 750 },
-{ id: 34, apartment: "ع.سلطانة / 305", tenantName: "إبراهيم فاروق فرج", paymentSystem: "شهري", overdueAmount: 6050, tillDate: "2027-01-01", monthlyRent: 550 },
-{ id: 35, apartment: "ع.سلطانة / شقة 5 فيلا", tenantName: "جمال جوهر عربود جوهر", paymentSystem: "شهري", overdueAmount: 6200, tillDate: "2027-01-01", monthlyRent: 600 },
-{ id: 36, apartment: "ع.سلطانة / شقة 4 فيلا", tenantName: "عبدالناصر خلف مهران", paymentSystem: "شهري", overdueAmount: 8000, tillDate: "2027-01-01", monthlyRent: 900 },
+
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{ id: 1, apartment: "ع.30 / 12", tenantName: "ولاء محمد محمود عبدالعزيز ", paymentSystem: "شهري", overdueAmount: 5699, tillDate: "2027-01-01", monthlyRent: 1500 },
+
+
+{ id: 2, apartment: "ع.33 / 3", tenantName: "غانم إبراهيم يحيي الشهراني", paymentSystem: "شهري", overdueAmount: 5123, tillDate: "2027-01-01", monthlyRent: 1667 },
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{ id: 3, apartment: "ع.40 / 1", tenantName: "محمد الأمين عربي محمد", paymentSystem: "شهري", overdueAmount: 2167, tillDate: "2027-01-01", monthlyRent: 1083 },
+
+
+
+
+
+
+
+
+
+{ id: 4, apartment: "ع.40 / 10", tenantName: "امجد جمال علي", paymentSystem: "شهري", overdueAmount: 12160, tillDate: "2026-12-15", monthlyRent: 1667 },
+
+
+
+
+
+
+
+
+
+{ id: 5, apartment: "ع.43 / 106", tenantName: "حسن عبداللطيف الحرايري", paymentSystem: "شهري", overdueAmount: 1900, tillDate: "2027-01-01", monthlyRent: 750 },
+
+
+
+
+
+{ id: 6, apartment: "ع.43 / 111", tenantName: "أديب محمد إبراهيم برناوي", paymentSystem: "شهري", overdueAmount: 1810, tillDate: "2027-01-01", monthlyRent: 700 },
+
+
+
+
+
+
+
+
+
+{ id: 7, apartment: "ع.43 / ع43 غ408 سابقا", tenantName: "احمد عبدالنبي محمد الخولي ", paymentSystem: "شهري", overdueAmount: 3560, tillDate: "2027-01-04", monthlyRent: 1200 },
+
+
+{ id: 8, apartment: "ع.43 / 210", tenantName: "محمد عبدالسلام الديب", paymentSystem: "شهري", overdueAmount: 2550, tillDate: "2027-01-01", monthlyRent: 850 },
+
+
+
+
+{ id: 9, apartment: "ع.43 / 304", tenantName: "عايض فارس بن عايض الرشيدي", paymentSystem: "شهري", overdueAmount: 2500, tillDate: "2027-01-01", monthlyRent: 1000 },
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{ id: 10, apartment: "ع.51 / 1", tenantName: "وليد حسين الخليفه المحجوب", paymentSystem: "شهري", overdueAmount: 7492, tillDate: "2027-01-04", monthlyRent: 1167 },
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{ id: 11, apartment: "ع.68 / 6", tenantName: "عبدالرؤوف رحيم بخش", paymentSystem: "شهري", overdueAmount: 9125, tillDate: "2027-01-01", monthlyRent: 1500 },
+
+
+
+
+
+
+
+{ id: 12, apartment: "ع.80 / 4", tenantName: "سلمان احسان رحمن", paymentSystem: "شهري", overdueAmount: 3347, tillDate: "2027-01-01", monthlyRent: 1667 },
+{ id: 13, apartment: "ع.80 / 5", tenantName: "سعود عبدالرحمن ماطر الحربي", paymentSystem: "شهري", overdueAmount: 10372, tillDate: "2027-01-08", monthlyRent: 2000 },
+
+{ id: 14, apartment: "ع.80 / 7", tenantName: "نسرين عبدالرحمن سليمان الدويرعات", paymentSystem: "شهري", overdueAmount: 6000, tillDate: "2026-12-16", monthlyRent: 2000 },
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{ id: 15, apartment: "ع.86 / 3", tenantName: "عبدالعزيز جعفر حمد فضل", paymentSystem: "شهري", overdueAmount: 4005, tillDate: "2027-01-01", monthlyRent: 1333 },
+
+
+
+
+
+
+
+
+{ id: 16, apartment: "ع.86 / 11", tenantName: "انس عبدالمجيد حمراء", paymentSystem: "شهري", overdueAmount: 4004, tillDate: "2027-01-01", monthlyRent: 1333 },
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{ id: 17, apartment: "ع.سلطانة / 101 سابقا", tenantName: "محمد إبراهيم عبدالصادق", paymentSystem: "شهري", overdueAmount: 2800, tillDate: "2027-01-01", monthlyRent: 700 },
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{ id: 18, apartment: "ع.سلطانة / 202", tenantName: "محمد محمود أحمد غازي", paymentSystem: "شهري", overdueAmount: 2250, tillDate: "2027-01-01", monthlyRent: 750 },
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{ id: 19, apartment: "ع.سلطانة / 305", tenantName: "إبراهيم فاروق فرج", paymentSystem: "شهري", overdueAmount: 6050, tillDate: "2027-01-01", monthlyRent: 550 },
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{ id: 20, apartment: "ع.سلطانة / شقة 5 فيلا", tenantName: "جمال جوهر عربود جوهر", paymentSystem: "شهري", overdueAmount: 6200, tillDate: "2027-01-01", monthlyRent: 600 },
+{ id: 21, apartment: "ع.سلطانة / شقة 4 فيلا", tenantName: "عبدالناصر خلف مهران", paymentSystem: "شهري", overdueAmount: 8000, tillDate: "2027-01-01", monthlyRent: 900 },
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         ];
 
         function formatAmountInteger(amount) {
