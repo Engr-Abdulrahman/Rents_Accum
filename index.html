@@ -719,20 +719,39 @@
         </div>
     </div>
 
+    <!-- تحميل Supabase مع رابط احتياطي -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        if (!window.supabase) {
+            document.write('<script src="https://unpkg.com/@supabase/supabase-js@2"><\/script>');
+        }
+    </script>
+
     <script>
         // ===== إعدادات Supabase =====
         const SUPABASE_URL = "https://qkfzbncbsutmmrjabmki.supabase.co";
         const SUPABASE_ANON_KEY = "sb_publishable_J8XqNl6HUVlRKiRGDqP7vQ_l0j6QWWx";
-        const NOTES_TABLE = "notes"; // اسم الجدول
+        const NOTES_TABLE = "notes";
 
-        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        // تهيئة آمنة: لا توقف السكربت إذا فشل التحميل
+        let supabaseClient = null;
+        try {
+            if (window.supabase && typeof window.supabase.createClient === 'function') {
+                supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+            } else {
+                console.warn('Supabase SDK لم يتم تحميله. الملاحظات ستكون غير متاحة.');
+            }
+        } catch (e) {
+            console.error('خطأ في تهيئة Supabase:', e);
+        }
 
+        // إزالة شاشة البدء
         setTimeout(() => {
             const welcomeScreen = document.getElementById('welcomeScreen');
             if (welcomeScreen && welcomeScreen.parentNode) welcomeScreen.remove();
         }, 2600);
 
+        // ===== البيانات =====
         const tenantsData = [
             { id: 5566, apartment: "ع.40 / 10", tenantName: "امجد جمال علي", paymentSystem: "شهري", overdueAmount: 12160, tillDate: "2026-12-15", monthlyRent: 1667 },
             { id: 5176, apartment: "ع.43 / 106", tenantName: "حسن عبداللطيف الحرايري", paymentSystem: "شهري", overdueAmount: 1900, tillDate: "2027-01-01", monthlyRent: 750 },
@@ -932,8 +951,9 @@
 
         // ===== الملاحظات (Supabase) =====
         async function fetchNotesCount(tenantId) {
+            if (!supabaseClient) return 0;
             try {
-                const { count, error } = await supabase
+                const { count, error } = await supabaseClient
                     .from(NOTES_TABLE)
                     .select('*', { count: 'exact', head: true })
                     .eq('id', tenantId);
@@ -946,7 +966,8 @@
         }
 
         async function fetchNotes(tenantId) {
-            const { data, error } = await supabase
+            if (!supabaseClient) throw new Error('Supabase غير مهيأ');
+            const { data, error } = await supabaseClient
                 .from(NOTES_TABLE)
                 .select('id, date, note')
                 .eq('id', tenantId)
@@ -956,13 +977,18 @@
         }
 
         async function addNote(tenantId, noteText) {
-            const { error } = await supabase
+            if (!supabaseClient) throw new Error('Supabase غير مهيأ');
+            const { error } = await supabaseClient
                 .from(NOTES_TABLE)
                 .insert([{ id: tenantId, date: todayISO(), note: noteText }]);
             if (error) throw error;
         }
 
         async function refreshNotesButton(tenantId, buttonEl) {
+            if (!supabaseClient) {
+                if (buttonEl) buttonEl.textContent = `📝 الملاحظات [—]`;
+                return;
+            }
             const count = await fetchNotesCount(tenantId);
             updateNotesButtonLabel(buttonEl, count);
         }
@@ -979,9 +1005,15 @@
             const subtitle = document.getElementById('notesModalSubtitle');
             const body = document.getElementById('notesModalBody');
             subtitle.textContent = `${tenantName} — ${apartment}`;
-            body.innerHTML = `<div class="note-loading">⏳ جاري تحميل الملاحظات...</div>`;
             modal.classList.add('active');
             document.body.style.overflow = 'hidden';
+
+            if (!supabaseClient) {
+                body.innerHTML = `<div class="note-error">⚠️ Supabase غير مهيأ. تحقق من الاتصال بالإنترنت.</div>`;
+                return;
+            }
+
+            body.innerHTML = `<div class="note-loading">⏳ جاري تحميل الملاحظات...</div>`;
 
             try {
                 const notes = await fetchNotes(tenantId);
@@ -1137,7 +1169,6 @@
 
                 gridContainer.appendChild(card);
 
-                // جلب عدد الملاحظات وتحديث الزر
                 refreshNotesButton(id, notesBtn);
             });
 
