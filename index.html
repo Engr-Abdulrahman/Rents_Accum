@@ -118,7 +118,8 @@
                 "header"
                 "name"
                 "details"
-                "footer";
+                "footer"
+                "notes";
             gap: 0.7rem;
             font-family: 'IBM Plex Sans Arabic', sans-serif;
         }
@@ -232,6 +233,56 @@
         .notes-button.has-notes:hover {
             border-color: #7AE07A;
             box-shadow: 0 0 16px rgba(122, 224, 122, 0.45);
+        }
+
+        /* ===== قسم الملاحظات الظاهر أسفل البطاقة ===== */
+        .card-notes-section {
+            grid-area: notes;
+            background: #030201;
+            border: 1px solid #24120A;
+            border-radius: 8px;
+            padding: 0.55rem 0.65rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .card-notes-empty {
+            font-size: 0.82rem;
+            color: #8A6A4A;
+            text-align: center;
+            padding: 0.35rem 0.2rem;
+            font-weight: 500;
+        }
+        .card-note-item {
+            background: rgba(5, 2, 1, 0.55);
+            border-right: 3px solid #7AE07A;
+            border-radius: 0 6px 6px 0;
+            padding: 0.45rem 0.6rem 0.45rem 0.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+        .card-note-date {
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: #F0D4B0;
+            direction: ltr;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            background: rgba(26, 14, 8, 0.6);
+            padding: 0.15rem 0.5rem;
+            border-radius: 5px;
+            width: fit-content;
+        }
+        .card-note-text {
+            font-size: 0.86rem;
+            color: #FFFFFF;
+            line-height: 1.75;
+            word-break: break-word;
+            white-space: pre-wrap;
+            text-align: justify;
+            text-justify: inter-word;
         }
 
         /* التذييل */
@@ -530,6 +581,8 @@
             padding: 0.55rem 0.75rem 0.55rem 0.55rem;
             border-radius: 0 6px 6px 0;
             white-space: pre-wrap;
+            text-align: justify;
+            text-justify: inter-word;
         }
         .add-note-btn {
             background: #170C06;
@@ -643,6 +696,7 @@
             .payment-card { padding: 0.8rem; }
             .payment-description { font-size: 0.8rem; }
             .note-text { font-size: 0.88rem; }
+            .card-note-text { font-size: 0.8rem; }
         }
         @media (max-width: 380px) {
             .apartment-label, .tenant-name { font-size: 0.92rem; }
@@ -702,14 +756,14 @@
         </div>
     </div>
 
-    <!-- نافذة الملاحظات -->
+    <!-- نافذة الملاحظات (للإضافة) -->
     <div class="modal-overlay" id="notesModal">
         <div class="modal-content">
             <div class="modal-header">
                 <div class="modal-title">
                     <span class="title-icon">📝</span>
                     <div>
-                        ملاحظات المستأجر
+                        إضافة ملاحظة
                         <small id="notesModalSubtitle"></small>
                     </div>
                 </div>
@@ -984,23 +1038,52 @@
             if (error) throw error;
         }
 
-        async function refreshNotesButton(tenantId, buttonEl) {
-            if (!supabaseClient) {
-                if (buttonEl) buttonEl.textContent = `📝 الملاحظات [—]`;
-                return;
-            }
-            const count = await fetchNotesCount(tenantId);
-            updateNotesButtonLabel(buttonEl, count);
-        }
-
         function updateNotesButtonLabel(buttonEl, count) {
             if (!buttonEl) return;
-            buttonEl.textContent = `📝 الملاحظات [${count}]`;
+            buttonEl.textContent = `📝 إضافة ملاحظة [${count}]`;
             if (count > 0) buttonEl.classList.add('has-notes');
             else buttonEl.classList.remove('has-notes');
         }
 
-        async function showNotesModal(tenantId, tenantName, apartment, notesButtonEl) {
+        // رسم قسم الملاحظات الظاهر أسفل البطاقة
+        function renderCardNotesSection(sectionEl, notes) {
+            if (!sectionEl) return;
+            if (!notes || notes.length === 0) {
+                sectionEl.innerHTML = `<div class="card-notes-empty">لا توجد ملاحظات</div>`;
+                return;
+            }
+            let html = '';
+            notes.forEach((n) => {
+                html += `
+                    <div class="card-note-item">
+                        <div class="card-note-date">${escapeHtml(n.date || '—')} 📝</div>
+                        <div class="card-note-text">${escapeHtml(n.note || '')}</div>
+                    </div>
+                `;
+            });
+            sectionEl.innerHTML = html;
+        }
+
+        // تحميل ملاحظات البطاقة وتحديث القسم + الزر
+        async function refreshCardNotes(tenantId, notesBtnEl, notesSectionEl) {
+            if (!supabaseClient) {
+                if (notesBtnEl) updateNotesButtonLabel(notesBtnEl, 0);
+                if (notesSectionEl) renderCardNotesSection(notesSectionEl, []);
+                return;
+            }
+            try {
+                const notes = await fetchNotes(tenantId);
+                updateNotesButtonLabel(notesBtnEl, notes.length);
+                renderCardNotesSection(notesSectionEl, notes);
+            } catch (e) {
+                console.error('refreshCardNotes error:', e);
+                updateNotesButtonLabel(notesBtnEl, 0);
+                renderCardNotesSection(notesSectionEl, []);
+            }
+        }
+
+        // نافذة إضافة ملاحظة (منبثقة)
+        function showAddNoteModal(tenantId, tenantName, apartment, notesBtnEl, notesSectionEl) {
             const modal = document.getElementById('notesModal');
             const subtitle = document.getElementById('notesModalSubtitle');
             const body = document.getElementById('notesModalBody');
@@ -1013,23 +1096,8 @@
                 return;
             }
 
-            body.innerHTML = `<div class="note-loading">⏳ جاري تحميل الملاحظات...</div>`;
-
-            try {
-                const notes = await fetchNotes(tenantId);
-                renderNotesBody(tenantId, tenantName, apartment, notes, notesButtonEl);
-            } catch (e) {
-                console.error(e);
-                body.innerHTML = `<div class="note-error">⚠️ تعذر تحميل الملاحظات. تحقق من الاتصال أو إعدادات الجدول.</div>`;
-            }
-        }
-
-        function renderNotesBody(tenantId, tenantName, apartment, notes, notesButtonEl) {
-            const body = document.getElementById('notesModalBody');
-
-            let html = `
-                <button class="add-note-btn" id="showAddNoteFormBtn">➕ إضافة ملاحظة جديدة</button>
-                <div class="note-form" id="addNoteForm" style="display:none;">
+            body.innerHTML = `
+                <div class="note-form" style="display:flex;">
                     <textarea id="noteTextInput" placeholder="اكتب الملاحظة هنا..."></textarea>
                     <div class="note-form-actions">
                         <button class="save-btn" id="saveNoteBtn">💾 حفظ الملاحظة</button>
@@ -1038,42 +1106,12 @@
                 </div>
             `;
 
-            if (notes.length === 0) {
-                html += `
-                    <div class="no-payments">
-                        <span class="icon">📭</span>
-                        لا توجد ملاحظات مسجلة لهذا المستأجر
-                    </div>
-                `;
-            } else {
-                notes.forEach((n) => {
-                    html += `
-                        <div class="note-card">
-                            <div class="note-date">📅 ${n.date || '—'}</div>
-                            <div class="note-text">${escapeHtml(n.note || '')}</div>
-                        </div>
-                    `;
-                });
-            }
-
-            body.innerHTML = html;
-
-            const form = document.getElementById('addNoteForm');
-            const showBtn = document.getElementById('showAddNoteFormBtn');
             const saveBtn = document.getElementById('saveNoteBtn');
             const cancelBtn = document.getElementById('cancelNoteBtn');
             const textarea = document.getElementById('noteTextInput');
+            textarea.focus();
 
-            showBtn.addEventListener('click', () => {
-                form.style.display = 'flex';
-                showBtn.style.display = 'none';
-                textarea.focus();
-            });
-            cancelBtn.addEventListener('click', () => {
-                form.style.display = 'none';
-                showBtn.style.display = 'inline-flex';
-                textarea.value = '';
-            });
+            cancelBtn.addEventListener('click', closeNotesModal);
             saveBtn.addEventListener('click', async () => {
                 const text = textarea.value.trim();
                 if (!text) { textarea.focus(); return; }
@@ -1081,9 +1119,8 @@
                 saveBtn.textContent = '⏳ جاري الحفظ...';
                 try {
                     await addNote(tenantId, text);
-                    const notes2 = await fetchNotes(tenantId);
-                    renderNotesBody(tenantId, tenantName, apartment, notes2, notesButtonEl);
-                    if (notesButtonEl) updateNotesButtonLabel(notesButtonEl, notes2.length);
+                    await refreshCardNotes(tenantId, notesBtnEl, notesSectionEl);
+                    closeNotesModal();
                 } catch (e) {
                     console.error(e);
                     saveBtn.disabled = false;
@@ -1150,12 +1187,14 @@
                     </div>
                     <div class="card-footer">
                         <button class="payments-button">📜 السدادات الأخيرة</button>
-                        <button class="notes-button">📝 الملاحظات [—]</button>
+                        <button class="notes-button">📝 إضافة ملاحظة [—]</button>
                     </div>
+                    <div class="card-notes-section"></div>
                 `;
 
                 const paymentsBtn = card.querySelector('.payments-button');
                 const notesBtn = card.querySelector('.notes-button');
+                const notesSection = card.querySelector('.card-notes-section');
 
                 paymentsBtn.addEventListener('click', (e) => {
                     e.stopPropagation();
@@ -1164,12 +1203,13 @@
 
                 notesBtn.addEventListener('click', (e) => {
                     e.stopPropagation();
-                    showNotesModal(id, tenantName, apartment, notesBtn);
+                    showAddNoteModal(id, tenantName, apartment, notesBtn, notesSection);
                 });
 
                 gridContainer.appendChild(card);
 
-                refreshNotesButton(id, notesBtn);
+                // تحميل الملاحظات وعرضها أسفل البطاقة
+                refreshCardNotes(id, notesBtn, notesSection);
             });
 
             if (tenantsData.length === 0) {
